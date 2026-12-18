@@ -1,11 +1,6 @@
 {
-  "last_update_id": 270430294,
+  "last_update_id": 270430362,
   "processed": {
-    "-1004296140869:723": {
-      "posted": "2026-10-26T10:53:25Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520437425681096704/"
-    },
     "-1004296140869:724": {
       "posted": "2026-10-26T10:53:26Z",
       "status": "PUBLISHED",
@@ -1500,6 +1495,11 @@
       "posted": "2026-11-14T11:59:14Z",
       "status": "PUBLISHED",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7527339356303302656/"
+    },
+    "-1004296140869:1159": {
+      "posted": "2026-12-18T15:31:10Z",
+      "status": "PUBLISHED",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539713879594106880/"
     }
   }
 }
