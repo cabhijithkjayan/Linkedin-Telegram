@@ -3,12 +3,11 @@ name: Telegram Jobs to LinkedIn
 on:
   schedule:
     # GitHub cron is in UTC. UAE (GST) = UTC+4
-    # Full search: 9:00 AM UAE = 5:00 AM UTC
+    # 2 job posts per day (plus 1 educational post from the linkedin repo = 3 per day)
+    # 9:00 AM UAE = 5:00 AM UTC
     - cron: "0 5 * * *"
-
-    # Free check: every 2 hours from 9 AM to 11 PM UAE
-    # 9 AM, 11 AM, 1 PM, 3 PM, 5 PM, 7 PM, 9 PM, 11 PM UAE
-    - cron: "0 5-19/2 * * *" # Every hour, on the hour (UAE time) # Every hour, on the hour in India (IST)
+    # 5:00 PM UAE = 1:00 PM UTC
+    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -45,7 +44,8 @@ jobs:
           TBOT_KEY: ${{ secrets.TBOT_KEY }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           JOBS_CHAT_ID: "-1004296140869"
-          JOBS_MAX_POSTS: "10"   # max LinkedIn posts per run; extras wait for the next run
+          JOBS_MAX_POSTS: "1"      # max LinkedIn posts per run (2 runs per day)
+          JOBS_DROP_EXTRA: "true"  # extra channel posts are dropped, not queued for later runs
         run: python telegram_jobs.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.skip_backlog && '--skip-backlog' || '' }}
 
       - name: Save state

@@ -110,6 +110,11 @@ DEFAULT_FOOTER = (
     "https://abhijithkjayan.pages.dev/"
 )
 
+TELEGRAM_BLOCK = (
+    "📢 Join my Telegram group for more opportunities:\n"
+    "https://t.me/abhijithkjayanuaejobs"
+)
+
 CV_LINE = "For Automation tools visit my Dashboard"
 UAE_CITIES = ["dubai", "abu dhabi", "sharjah", "ajman", "fujairah", "ras al khaimah", "umm al quwain", "al ain"]
 # lines that are internal notes for the channel owner - never posted
@@ -334,6 +339,8 @@ def format_job_post(raw: str) -> str | None:
     footer = (os.environ.get("JOBS_FOOTER") or DEFAULT_FOOTER).replace("\\n", "\n").strip()
     out.append(footer)
     out.append("")
+    out.append(TELEGRAM_BLOCK)
+    out.append("")
     out.append(CV_LINE)
     out += job["other"]
     return "\n".join(out)[:LINKEDIN_LIMIT_HARD]
@@ -384,6 +391,7 @@ def run(dry_run: bool, skip_backlog: bool = False) -> int:
     jobs_chat = str(os.environ.get("JOBS_CHAT_ID") or DEFAULT_JOBS_CHAT_ID).strip()
     notify = os.environ.get("JOBS_REPLY", "false").lower() == "true"
     max_posts = int(os.environ.get("JOBS_MAX_POSTS") or 10)   # per run; the rest wait for the next run
+    drop_extra = os.environ.get("JOBS_DROP_EXTRA", "false").lower() == "true"
     posted = 0
     tg = Telegram(token)
     state = load_state()
@@ -426,6 +434,11 @@ def run(dry_run: bool, skip_backlog: bool = False) -> int:
             advance()
             continue
         if posted >= max_posts:
+            if drop_extra and not dry_run:
+                # daily cap: extra channel posts are dropped, not queued, so stale jobs never pile up
+                state["processed"][key] = {"posted": now_iso(), "status": "SKIPPED_OVER_LIMIT"}
+                advance()
+                continue
             blocked = True   # leave the rest for the next run
             continue
 
