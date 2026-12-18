@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import html
 import json
 import logging
 import os
@@ -93,19 +94,31 @@ def extract_text(msg: dict) -> str:
             missing.append(url)
     if missing:
         text += "\n\n" + "\n".join(missing)
-    return text.strip()
+    return strip_html(text).strip()
+
+
+def strip_html(text: str) -> str:
+    """Drop HTML tags/entities that scrapers sometimes leak into job titles or company names."""
+    text = html.unescape(text)
+    text = html.unescape(text)  # double-escaped (&amp;lt;b&amp;gt;) text decodes in two passes
+    text = TAG_RE.sub("", text)
+    return "\n".join(" ".join(l.split()) for l in text.splitlines())
 
 
 DEFAULT_FOOTER = (
     "To know more and download resources visit:\n"
-    "https://abhijithkjayan.bolt.host/"
+    "https://abhijithkjayan.pages.dev/"
 )
 
-CV_LINE = "Upload your CV in my dashboard by clicking join the community"
+CV_LINE = "For Automation tools visit my Dashboard"
 UAE_CITIES = ["dubai", "abu dhabi", "sharjah", "ajman", "fujairah", "ras al khaimah", "umm al quwain", "al ain"]
 # lines that are internal notes for the channel owner - never posted
 IGNORE_RE = re.compile(r"ats match|best cv|track\s*[a-z]\b|apply link checked|cv match|match score|^\s*[🟢🧭]", re.I)
 URL_RE = re.compile(r"https?://[^\s)>\]]+")
+TAG_RE = re.compile(r"<[^<>]{1,200}>")
+SOURCE_HEADER_RE = re.compile(r"\bjobs? alerts?\b|^\W*new jobs?\b", re.I)
+# company values that are really alert boilerplate, never a company name
+BAD_COMPANY_RE = re.compile(r"new jobs? from|other alerts|job alert|view (?:all|more) jobs|recommended for you|^\W*$", re.I)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 TITLE_LABEL_RE = re.compile(r"^(?:job\s*title|position|role|vacancy)\s*[:\-]\s*(.*)$", re.I)
 HEADER_RE = re.compile(r"job alert|new jobs?|jobs? (?:post|update|opening)|hiring now|vacanc|naukri|indeed|linkedin|bayt|gulftalent|alert", re.I)
@@ -130,7 +143,18 @@ def _clean(line: str) -> str:
 
 
 def _after_colon(line: str) -> str:
-    return line.split(":", 1)[1].strip() if ":" in line else _clean(line)
+    """Value after a 'Label:' prefix. The ':' inside 'https://' is not a label separator."""
+    m = re.match(r"^([^:]*?):(?!//)\s*(.*)$", line, re.S)
+    return m.group(2).strip() if m else _clean(line)
+
+
+def _company_value(line: str) -> str:
+    """Company / recruiter name from a line - empty if the line is a URL or alert boilerplate."""
+    value = _after_colon(line) if ":" in line else _clean(line)
+    value = URL_RE.sub("", value).strip(" -|:/")
+    if not value or BAD_COMPANY_RE.search(value) or len(value) > 80:
+        return ""
+    return value
 
 
 def parse_job(raw: str) -> dict:
@@ -150,6 +174,8 @@ def parse_job(raw: str) -> dict:
                 title = c
                 break
     keep = [l for l in keep if _clean(l) != title]
+    # source header lines like "💼 Naukrigulf job alert" carry no job facts
+    keep = [l for l in keep if not (SOURCE_HEADER_RE.search(l) and not URL_RE.search(l))]
     job = {"title": title, "company": "", "location": "", "type": "", "experience": "", "education": "",
            "skills": [], "highlights": [], "apply": [], "email": "", "other": []}
 
@@ -160,7 +186,7 @@ def parse_job(raw: str) -> dict:
         body = _clean(line)
 
         if low.startswith("🏢") or low.startswith("company:") or low.startswith("recruiter:"):
-            job["company"] = _after_colon(line) if ":" in line else body
+            job["company"] = _company_value(line)
             section = None
         elif low.startswith("📍") or low.startswith("location:"):
             job["location"] = _after_colon(line) if ":" in line else body
