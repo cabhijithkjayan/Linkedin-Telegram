@@ -1,51 +1,6 @@
 {
-  "last_update_id": 270430362,
+  "last_update_id": 270430371,
   "processed": {
-    "-1004296140869:724": {
-      "posted": "2026-10-26T10:53:26Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520437430248894465/"
-    },
-    "-1004296140869:725": {
-      "posted": "2026-10-26T10:53:28Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520437434178985984/"
-    },
-    "-1004296140869:726": {
-      "posted": "2026-10-26T10:53:29Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520437439748796417/"
-    },
-    "-1004296140869:727": {
-      "posted": "2026-10-26T10:53:30Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520437444639518720/"
-    },
-    "-1004296140869:728": {
-      "posted": "2026-10-26T10:53:32Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520437450763026432/"
-    },
-    "-1004296140869:729": {
-      "posted": "2026-10-26T10:53:33Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520437455733334016/"
-    },
-    "-1004296140869:730": {
-      "posted": "2026-10-26T17:13:02Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520532954834718720/"
-    },
-    "-1004296140869:731": {
-      "posted": "2026-10-26T17:13:03Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520532960266137601/"
-    },
-    "-1004296140869:732": {
-      "posted": "2026-10-26T17:13:04Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7520532966171926528/"
-    },
     "-1004296140869:733": {
       "posted": "2026-10-27T10:17:22Z",
       "status": "PUBLISHED",
@@ -1500,6 +1455,43 @@
       "posted": "2026-12-18T15:31:10Z",
       "status": "PUBLISHED",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7539713879594106880/"
+    },
+    "-1004296140869:1160": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "PUBLISHED",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7540868772723879936/"
+    },
+    "-1004296140869:1161": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1162": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1163": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1164": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1165": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1166": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1167": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1168": {
+      "posted": "2026-12-21T20:00:18Z",
+      "status": "SKIPPED_OVER_LIMIT"
     }
   }
 }
