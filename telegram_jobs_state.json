@@ -1,41 +1,6 @@
 {
-  "last_update_id": 270430422,
+  "last_update_id": 270430429,
   "processed": {
-    "-1004296140869:794": {
-      "posted": "2026-10-29T11:23:12Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7521532084260171776/"
-    },
-    "-1004296140869:805": {
-      "posted": "2026-10-29T18:53:04Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7521645296729165824/"
-    },
-    "-1004296140869:806": {
-      "posted": "2026-10-29T18:53:06Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7521645302240456704/"
-    },
-    "-1004296140869:807": {
-      "posted": "2026-10-29T18:53:07Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7521645308574052352/"
-    },
-    "-1004296140869:808": {
-      "posted": "2026-10-29T18:53:08Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7521645313699536896/"
-    },
-    "-1004296140869:809": {
-      "posted": "2026-10-29T18:53:09Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7521645317835067392/"
-    },
-    "-1004296140869:810": {
-      "posted": "2026-10-29T18:53:10Z",
-      "status": "PUBLISHED",
-      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7521645322289311744/"
-    },
     "-1004296140869:811": {
       "posted": "2026-10-30T11:15:09Z",
       "status": "PUBLISHED",
@@ -1444,6 +1409,35 @@
     },
     "-1004296140869:1219": {
       "posted": "2026-12-23T17:42:11Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1220": {
+      "posted": "2026-12-23T21:00:09Z",
+      "status": "PUBLISHED",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7541608610490048512/"
+    },
+    "-1004296140869:1221": {
+      "posted": "2026-12-23T21:00:09Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1222": {
+      "posted": "2026-12-23T21:00:09Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1223": {
+      "posted": "2026-12-23T21:00:09Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1224": {
+      "posted": "2026-12-23T21:00:09Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1225": {
+      "posted": "2026-12-23T21:00:09Z",
+      "status": "SKIPPED_OVER_LIMIT"
+    },
+    "-1004296140869:1226": {
+      "posted": "2026-12-23T21:00:09Z",
       "status": "SKIPPED_OVER_LIMIT"
     }
   }
